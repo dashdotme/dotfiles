@@ -136,3 +136,5 @@ wat() {
     echo "\033[31mNo package found for: $1\033[0m" >&2
   fi
 }
+
+export PATH="$HOME/.local/bin:$PATH"
