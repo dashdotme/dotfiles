@@ -1,17 +1,42 @@
 return {
   -- nixos doesn't support mason
-  { "williamboman/mason.nvim",           enabled = false },
-  { "williamboman/mason-lspconfig.nvim", enabled = false },
-  { "jay-babu/mason-null-ls.nvim",       enabled = false },
+  { "mason-org/mason.nvim",           enabled = false },
+  { "mason-org/mason-lspconfig.nvim", enabled = false },
+  { "jay-babu/mason-null-ls.nvim",    enabled = false },
 
-  -- extensions for people who can't type
-  { "windwp/nvim-autopairs",             enabled = false },
-  { "windwp/nvim-ts-autotag",            enabled = false },
-  { "echasnovski/mini.pairs",            enabled = false },
+  { "windwp/nvim-autopairs",          enabled = false },
+  { "windwp/nvim-ts-autotag",         enabled = false },
+  { "nvim-mini/mini.pairs",           enabled = false },
 
   -- bundled themes
-  { "catppuccin/nvim",                   enabled = false },
-  { "folke/tokyonight.nvim",             enabled = false },
+  { "catppuccin/nvim",                enabled = false },
+  { "folke/tokyonight.nvim",          enabled = false },
+
+  -- snacks explorer - overrides only
+  {
+    "folke/snacks.nvim",
+    opts = function(_, opts)
+      opts.picker = vim.tbl_deep_extend("force", opts.picker or {}, {
+        hidden = true,
+        ignored = true,
+      })
+
+      opts.picker.sources = opts.picker.sources or {}
+
+      opts.picker.sources.files = vim.tbl_deep_extend("force", opts.picker.sources.files or {}, {
+        hidden = true,
+        ignored = true,
+      })
+
+      opts.picker.sources.git_files = vim.tbl_deep_extend("force", opts.picker.sources.git_files or {}, {
+        hidden = true,
+        ignored = true,
+        untracked = true,
+      })
+
+      return opts
+    end,
+  },
 
   -- alt terminal to snacks
   {
@@ -171,7 +196,7 @@ return {
     },
   },
 
- -- custom binds
+  -- custom binds
   {
     "folke/which-key.nvim",
     event = "VeryLazy",
