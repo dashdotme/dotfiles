@@ -21,11 +21,11 @@ if [ "$OS_TYPE" = "macos" ]; then
   if [ -f /opt/homebrew/etc/profile.d/z.sh ]; then
     source /opt/homebrew/etc/profile.d/z.sh
   fi
-  (cat ~/.cache/wal/sequences &)
+  [ -f ~/.cache/wal/sequences ] && (cat ~/.cache/wal/sequences &)
   eval "$(zoxide init zsh)"
   export EDITOR="nvim"
   export VISUAL="nvim"
-  alias rebuild="sudo darwin-rebuild switch --flake /etc/nix-darwin#macbook"
+  alias rebuild="sudo darwin-rebuild switch --flake /etc/nixos"
 else
   # Linux-specific settings
   export NIX_TARGET="${NIX_TARGET:-$([ -e /sys/class/power_supply/BAT0 ] && echo "fw" || echo "home")}"
@@ -89,7 +89,7 @@ fi
 
 # fnm (Fast Node Manager) - OS specific paths
 if [ "$OS_TYPE" = "macos" ]; then
-  FNM_PATH="/Users/dashvallance/Library/Application Support/fnm"
+  FNM_PATH="$HOME/Library/Application Support/fnm"
 else
   FNM_PATH="$HOME/.local/share/fnm"
 fi
