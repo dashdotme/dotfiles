@@ -9,7 +9,7 @@ return {
   { "nvim-mini/mini.pairs",           enabled = false },
 
   -- bundled themes
-  { "catppuccin/nvim",                enabled = false },
+  { "catppuccin/nvim",                enabled = true },
   { "folke/tokyonight.nvim",          enabled = false },
 
   -- snacks explorer - overrides only
@@ -52,15 +52,15 @@ return {
   },
 
   -- theme (derived from wallpaper)
-  {
-    "AlphaTechnolog/pywal.nvim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("pywal").setup()
-      vim.cmd.colorscheme "pywal"
-    end,
-  },
+  -- {
+  --   "AlphaTechnolog/pywal.nvim",
+  --   lazy = false,
+  --   priority = 1000,
+  --   config = function()
+  --     require("pywal").setup()
+  --     vim.cmd.colorscheme "pywal"
+  --   end,
+  -- },
 
   -- syntax sugar - enclose things with {y/d/c}s{motion}{char}
   {
