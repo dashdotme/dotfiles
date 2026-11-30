@@ -2,9 +2,9 @@
 -- Option here = SUPER in hyprland.lua. Binds here take over any built-in
 -- OmniWM shortcut on the same chord.
 --
--- Already OmniWM defaults, matching hyprland:
---   Option+Arrows          focus
---   Option+Shift+Arrows    move window
+-- Built-in shortcuts set in settings.luau:
+--   Option+H/J/K/L         focus (arrows left free for text navigation)
+--   Option+Shift+H/J/K/L   move window
 --   Option+1-9             switch workspace
 --   Option+Shift+1-9       move window to workspace
 local wm = omniwm
