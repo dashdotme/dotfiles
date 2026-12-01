@@ -64,6 +64,10 @@ keybind = cmd+o=new_tab
 keybind = ctrl+o=new_tab
 keybind = cmd+shift+o=close_tab
 keybind = ctrl+shift+o=close_tab
+keybind = cmd+shift+left_bracket=previous_tab
+keybind = ctrl+shift+left_bracket=previous_tab
+keybind = cmd+shift+right_bracket=next_tab
+keybind = ctrl+shift+right_bracket=next_tab
 
 keybind = super+b=write_scrollback_file:open
 keybind = super+shift+b=write_screen_file:open

@@ -3,10 +3,10 @@
 -- OmniWM shortcut on the same chord.
 --
 -- Built-in shortcuts set in settings.luau:
---   Option+H/J/K/L         focus (arrows left free for text navigation)
---   Option+Shift+H/J/K/L   move window
---   Option+1-9             switch workspace
---   Option+Shift+1-9       move window to workspace
+--   Command+Arrows         focus
+--   Command+Shift+Arrows   move window
+--   Command+1-9            switch workspace
+--   Command+Shift+1-9      move window to workspace
 local wm = omniwm
 local cmd = wm.cmd
 
