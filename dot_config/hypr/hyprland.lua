@@ -164,6 +164,9 @@ hl.bind(mainMod .. " + P",     hl.dsp.window.pseudo())              -- dwindle
 hl.bind(mainMod .. " + X",     hl.dsp.layout("togglesplit"))        -- dwindle
 hl.bind(mainMod .. " + R",         hl.dsp.exec_cmd('grim -g "$(slurp)" - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy'))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd('grim -g "$(slurp)" - | satty --filename - --output-filename ~/Pictures/annotated-$(date +%Y%m%d-%H%M%S).png'))
+-- Record a region to ~/Videos; press either again to stop (script lives in the nixos config: home.nix)
+hl.bind(mainMod .. " + CTRL + R",         hl.dsp.exec_cmd("~/.local/bin/record-region mp4"))
+hl.bind(mainMod .. " + CTRL + SHIFT + R", hl.dsp.exec_cmd("~/.local/bin/record-region gif"))
 
 -- Ghostty: class must look like a reverse domain name
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(terminal .. " --class=com.clipse -e 'clipse'"))

@@ -41,6 +41,7 @@ window#waybar {
 #pulseaudio,
 #custom-logo,
 #custom-power,
+#custom-recording,
 #custom-spotify,
 #custom-notification,
 #cpu,
@@ -113,7 +114,8 @@ window#waybar.empty #window {
   color: @primary;
 }
 
-#custom-power {
+#custom-power,
+#custom-recording {
   color: @error;
 }
 

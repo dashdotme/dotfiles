@@ -15,6 +15,7 @@
     "mpris"
   ],
   "modules-right": [
+    "custom/recording",
     "cpu",
     "memory",
     // "temperature",
@@ -145,6 +146,13 @@
     "tooltip": false,
     "on-click": "wlogout -p layer-shell &",
     "format": "⏻"
+  },
+  "custom/recording": {
+    "exec": "~/.local/bin/record-region status 2>/dev/null",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "~/.local/bin/record-region stop"
   },
   "custom/notification": {
     "escape": true,
