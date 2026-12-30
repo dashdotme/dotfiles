@@ -33,6 +33,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(terminal .. " & awww-daemon & sleep 1 && awww img ~/projects/wallpapers/train_rain_lights_anime.jpeg")
     hl.exec_cmd("blueman-applet & nm-applet &")
     hl.exec_cmd("clipse -listen &")
+
+    -- optional machine-local autostart (not in dotfiles)
+    local machine_local = loadfile(os.getenv("HOME") .. "/.config/hypr/local.lua")
+    if machine_local then machine_local() end
 end)
 
 
